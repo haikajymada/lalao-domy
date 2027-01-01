@@ -1,0 +1,12 @@
+{
+  "name": "lalao-domy",
+  "version": "1.0.0",
+  "description": "Lalao Dômy: dominoes for one human and one to three computer players",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "private": true
+}
