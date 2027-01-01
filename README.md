@@ -1,5 +1,7 @@
 # Lalao Dômy
 
+The word of game development has changed with this AI AI trends. In just two prompts, I help my 6-year-old to prompt her favorite game Dominoes. Ten years ago, it takes me 5 weekends to design this kind of game.
+
 A dominoes game: one human against one to three computer players, in the browser. No dependencies; needs Node.js 18 or later.
 
     npm start        # then open http://localhost:3230
