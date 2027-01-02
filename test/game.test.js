@@ -87,6 +87,9 @@ test('the HTTP API plays a round without leaking hidden tiles', async (t) => {
   };
   assert.equal((await fetch(`${base}/`)).status, 200);
   assert.equal((await fetch(`${base}/../server.js`)).status, 404);
+  for (const clip of ['tie', 'round-0', 'round-3', 'match-0', 'match-3']) {
+    assert.equal((await fetch(`${base}/voice/${clip}.wav`)).headers.get('content-type'), 'audio/wav');
+  }
   assert.equal((await post('/api/games', { players: 9 })).status, 400);
   assert.equal((await post('/api/games/nope/step')).status, 404);
   for (const players of [2, 3, 4]) {

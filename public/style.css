@@ -133,7 +133,9 @@ button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 #panel .choice b { display: block; font-size: 24px; }
 #panel table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
 #panel th, #panel td { padding: 6px 8px; border-bottom: 1px solid #e3dac8; text-align: right; }
-#panel th:first-child, #panel td:first-child { text-align: left; }
+#panel th:first-child, #panel td:first-child { text-align: left; white-space: nowrap; padding-left: 4px; }
+#panel th { font-size: 14px; }
+#panel .total { font-size: 20px; font-weight: 700; }
 #panel tr.won { font-weight: 700; background: #fdeec6; }
 #panel .error { color: #a8161f; margin: 12px 0 0; }
 

@@ -18,6 +18,9 @@ const FILES = {
   '/sound.js': ['sound.js', 'text/javascript; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
 };
+for (const clip of ['tie', ...[0, 1, 2, 3].flatMap((seat) => [`round-${seat}`, `match-${seat}`])]) {
+  FILES[`/voice/${clip}.wav`] = [`voice/${clip}.wav`, 'audio/wav'];
+}
 
 const games = new Map(); // id -> Game, least recently used first
 

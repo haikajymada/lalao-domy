@@ -212,8 +212,8 @@ function resultPanel() {
       : `${winner === 0 ? 'You' : nameOf(winner)} played every tile and scored ${plural(points, 'point')}.`;
   panel.innerHTML = `
     <h2 id="panelTitle">${title}</h2><p>${why}</p>
-    <table><thead><tr><th>Player</th><th>Pips left</th><th>Score</th></tr></thead><tbody>
-      ${state.scores.map((s, i) => `<tr class="${i === winner ? 'won' : ''}"><td>${nameOf(i)}</td><td>${totals[i]}</td><td>${s}</td></tr>`).join('')}
+    <table><thead><tr><th>Player</th><th>Pips left</th><th>This round</th><th>Total score</th></tr></thead><tbody>
+      ${state.scores.map((s, i) => `<tr class="${i === winner ? 'won' : ''}"><td>${nameOf(i)}</td><td>${totals[i]}</td><td>${i === winner ? `+${points}` : 0}</td><td class="total">${s}</td></tr>`).join('')}
     </tbody></table>
     <div class="row"><button class="primary" type="button" ${match ? 'data-new' : 'data-next'}>${match ? 'New game' : 'Next round'}</button>
       <button class="choice" style="flex:none;padding:8px 16px" type="button" data-close>See the table</button></div>`;
@@ -299,7 +299,7 @@ async function newGame(players) {
   try {
     const data = await request('/api/games', { players });
     gameId = data.id;
-    Sound.stopMusic();
+    Sound.stop();
     sessionStorage.setItem('lalao-domy', gameId);
     panel.hidden = true;
     panelHidden = false;
@@ -334,7 +334,7 @@ document.addEventListener('click', (e) => {
   else if (b.id === 'newGame') { error = ''; startPanel(); }
   else if (b.id === 'results') { panelHidden = false; resultPanel(); renderHand(); }
   else if (b.dataset.players) newGame(Number(b.dataset.players));
-  else if ('next' in b.dataset) { panel.hidden = true; Sound.stopMusic(); act('next'); }
+  else if ('next' in b.dataset) { panel.hidden = true; Sound.stop(); act('next'); }
   else if ('new' in b.dataset) { error = ''; startPanel(); }
   else if ('close' in b.dataset) { panel.hidden = true; panelHidden = true; renderHand(); }
 });
