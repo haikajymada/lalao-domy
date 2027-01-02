@@ -37,7 +37,7 @@ button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 
 /* Seats */
 .seat { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; min-height: 0; }
-.seat.top { grid-area: top; padding: 0 130px; }
+.seat.top { grid-area: top; padding: 0 185px; }
 .seat.left { grid-area: left; flex-direction: column; }
 .seat.right { grid-area: right; flex-direction: column; }
 .seat.bottom { grid-area: bottom; flex-direction: column; }
@@ -102,7 +102,9 @@ button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 .plain:hover, .choice:hover { background: rgb(0 0 0 / .45); }
 .primary { background: var(--brass); border-color: var(--brass); color: #2b1c07; font-weight: 600; }
 .primary:hover { background: #ffd77c; }
-#newGame { position: absolute; top: 12px; left: 12px; }
+#controls { position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; }
+#mute { display: flex; align-items: center; padding: 8px 10px; }
+#mute[aria-pressed="true"] .off, #mute[aria-pressed="false"] .on { display: none; }
 #boneyard {
   position: absolute; right: 12px; bottom: 12px;
   display: flex; align-items: center; gap: 10px; text-align: left;
@@ -144,7 +146,8 @@ button:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
   #hand .tile { --w: 40px; }
   #hand.many .tile { --w: 31px; }
   #hand.huge .tile { --w: 25px; }
-  #newGame { top: 6px; left: 6px; padding: 5px 10px; font-size: 14px; }
+  #controls { top: 6px; left: 6px; gap: 6px; }
+  #newGame, #mute { padding: 5px 10px; font-size: 14px; }
   #boneyard { right: 6px; bottom: auto; top: 6px; padding: 4px 8px; font-size: 13px; }
   #boneyard .tile { width: 14px; height: 28px; }
 }

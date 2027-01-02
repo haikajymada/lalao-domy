@@ -22,4 +22,4 @@ Set `PORT` or `HOST` to change where it listens (by default only this computer c
 - `lib/engine.js`: rules and scoring
 - `lib/ai.js`: computer players, which only use what a player in that seat could know
 - `server.js`: HTTP server and JSON API. Games live in memory, and hidden tiles are never sent to the browser.
-- `public/`: the table; `layout.js` arranges the chain
+- `public/`: the table; `layout.js` arranges the chain and `sound.js` synthesises the sounds and music

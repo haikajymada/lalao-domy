@@ -220,6 +220,12 @@ function resultPanel() {
   panel.hidden = false;
 }
 
+function renderMute() {
+  const on = !Sound.isMuted();
+  $('#mute').setAttribute('aria-pressed', on);
+  $('#mute').title = on ? 'Turn sound off' : 'Turn sound on';
+}
+
 function render(animate) {
   renderSeats();
   renderHand();
@@ -257,7 +263,9 @@ async function act(action, body = {}) {
   try {
     const data = await request(`/api/games/${id}/${action}`, body);
     busy = false;
-    if (id === gameId) adopt(data.state);
+    if (id !== gameId) return;
+    adopt(data.state);
+    Sound.forState(state);
   } catch (err) {
     busy = false;
     if (id !== gameId) return;
@@ -291,6 +299,7 @@ async function newGame(players) {
   try {
     const data = await request('/api/games', { players });
     gameId = data.id;
+    Sound.stopMusic();
     sessionStorage.setItem('lalao-domy', gameId);
     panel.hidden = true;
     panelHidden = false;
@@ -321,10 +330,11 @@ document.addEventListener('click', (e) => {
   else if (b.dataset.side) act('play', { tile: selected, side: b.dataset.side });
   else if (b.id === 'boneyard') act('draw');
   else if (b.id === 'pass') act('pass');
+  else if (b.id === 'mute') { Sound.toggleMute(); renderMute(); }
   else if (b.id === 'newGame') { error = ''; startPanel(); }
   else if (b.id === 'results') { panelHidden = false; resultPanel(); renderHand(); }
   else if (b.dataset.players) newGame(Number(b.dataset.players));
-  else if ('next' in b.dataset) { panel.hidden = true; act('next'); }
+  else if ('next' in b.dataset) { panel.hidden = true; Sound.stopMusic(); act('next'); }
   else if ('new' in b.dataset) { error = ''; startPanel(); }
   else if ('close' in b.dataset) { panel.hidden = true; panelHidden = true; renderHand(); }
 });
@@ -335,6 +345,7 @@ document.addEventListener('keydown', (e) => {
 
 new ResizeObserver(() => { if (state) renderBoard(false); }).observe(board);
 
+renderMute();
 gameId = sessionStorage.getItem('lalao-domy');
 if (gameId) resync();
 else startPanel();

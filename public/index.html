@@ -15,12 +15,22 @@
   <section class="seat right" data-pos="right"></section>
   <section class="seat bottom" data-pos="bottom"></section>
 
-  <button id="newGame" class="plain" type="button">New game</button>
+  <div id="controls">
+    <button id="newGame" class="plain" type="button">New game</button>
+    <button id="mute" class="plain" type="button" aria-label="Sound">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>
+        <path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>
+        <path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/>
+      </svg>
+    </button>
+  </div>
   <button id="boneyard" type="button" hidden></button>
 
   <div id="panel" role="dialog" aria-modal="false" aria-labelledby="panelTitle" hidden></div>
 </main>
 <script src="/layout.js"></script>
+<script src="/sound.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>
